@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "EditForAI 截图规格",
+    "description": "读取 EditForAI（SnapSpec）导出的 spec.json，在 DSH 中还原为可直接执行的截图修改提示词，支持单图和多图。它不负责截图或识图，需要先用配套 Chrome 扩展制作并导出标注规格。插件启用后新增 editforai_spec_to_prompt 工具，本机处理，不联网，也不额外调用模型。"
+  }
+}

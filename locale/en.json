@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "EditForAI screenshot specs",
+    "description": "Turns an EditForAI (SnapSpec) spec.json export into an implementation-ready Markdown prompt inside DSH, for single or multiple screenshots. It does not capture screenshots or analyze images itself: create and export the annotated spec with the companion Chrome extension first. The plugin adds one tool, editforai_spec_to_prompt; it runs locally, sends no data, and adds no model calls."
+  }
+}

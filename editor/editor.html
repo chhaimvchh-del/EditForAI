@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EditForAI · 截图即需求</title>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<div id="app" class="app">
+  <header class="topbar">
+    <div class="brand" aria-label="EditForAI 截图即需求">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+          <rect width="32" height="32" rx="9" fill="url(#bg)"/>
+          <path d="M10 13V10.5A1.5 1.5 0 0 1 11.5 9H14M18 9h2.5a1.5 1.5 0 0 1 1.5 1.5V13M22 19v2.5a1.5 1.5 0 0 1-1.5 1.5H18M14 23h-2.5A1.5 1.5 0 0 1 10 21.5V19" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2.3" fill="#fff"/>
+          <defs><linearGradient id="bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#5B5BD6"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+        </svg>
+      </span>
+      <span class="brand-name">EditForAI</span>
+      <span class="brand-tag">截图即需求</span>
+    </div>
+
+    <div class="doc-meta" id="docMeta">
+      <span class="doc-count" id="docCount">新工作页</span>
+      <span class="doc-globe" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg>
+      </span>
+      <span class="doc-title" id="docTitle">加载中…</span>
+      <span class="doc-url" id="docUrl"></span>
+    </div>
+
+    <div class="top-actions">
+      <button id="closeOverlayBtn" class="btn soft overlay-close" type="button" hidden title="收起工具，回到网页">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <span>回到网页</span>
+      </button>
+      <button id="proBtn" class="pro-pill" type="button" title="查看授权状态">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L20 9.5l-4 3.9.9 5.6-4.9-2.8-4.9 2.8.9-5.6-4-3.9 5.8-1.2L12 3z"/></svg>
+        <span id="proBtnText">内测全功能</span>
+      </button>
+      <span class="top-divider"></span>
+      <button id="undoBtn" class="icon-btn" type="button" title="撤销 (⌘Z / Ctrl+Z)" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a5 5 0 1 1 0 10h-3"/></svg>
+      </button>
+      <button id="redoBtn" class="icon-btn" type="button" title="重做 (⇧⌘Z / Ctrl+Shift+Z)" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5l4 4-4 4"/><path d="M20 9H10a5 5 0 1 0 0 10h3"/></svg>
+      </button>
+      <button id="settingsBtn" class="icon-btn" type="button" title="设置">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.2"/><circle cx="8.5" cy="17" r="2.2"/></svg>
+      </button>
+      <div class="export-actions">
+        <button id="saveBtn" class="btn soft save-btn" type="button" title="保存带清单的标注图到桌面，可直接拖给 AI">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5M4.5 16.5V18a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5v-1.5"/></svg>
+          <span id="saveLabel">保存到桌面</span>
+        </button>
+        <button id="copyAiBtn" class="btn primary copy-main" type="button" title="复制带清单的标注图，直接粘贴给 AI（⌘/Ctrl + Enter）">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+          <span id="copyAiLabel">复制图片</span>
+        </button>
+        <button id="moreBtn" class="icon-btn more-btn" type="button" aria-label="更多导出选项" aria-haspopup="menu" aria-expanded="false" title="更多导出选项">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg>
+        </button>
+        <div class="menu more-menu" id="moreMenu" role="menu" hidden>
+          <button class="menu-item" type="button" role="menuitem" data-action="copy-prompt">
+            <span class="menu-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 11h14M5 16h8"/></svg></span>
+            <span class="menu-text"><b>复制 Markdown 提示词</b><small>把精确位置、页面信息与修改要求发给 AI</small></span>
+          </button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" type="button" role="menuitem" data-action="download-zip">
+            <span class="menu-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+            <span class="menu-text"><b>下载 AI 素材包（.zip）<em class="pro-tag">Pro</em></b><small>标注图、提示词、spec.json 与语音原声</small></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <nav class="toolrail" id="toolrail" aria-label="标注工具">
+      <button class="tool-btn active" type="button" data-tool="select" aria-label="选择" data-tip-zh="选择 · 拖动标注" data-tip-en="Select · move">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5l13 6.8-6 2-2.7 6.2-4.3-15z"/></svg>
+        <kbd>V</kbd>
+      </button>
+      <button class="tool-btn" type="button" data-tool="region" aria-label="区域批注" data-tip-zh="区域批注 · 框出要改的地方" data-tip-en="Area note · what to change">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+        <kbd>R</kbd>
+      </button>
+      <div class="rail-sep"></div>
+      <button class="tool-btn" type="button" data-tool="arrow" aria-label="箭头" data-tip-zh="箭头 · 指向问题" data-tip-en="Arrow · point to it">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M10.5 5H19v8.5"/></svg>
+        <kbd>A</kbd>
+      </button>
+      <button class="tool-btn" type="button" data-tool="line" aria-label="直线" data-tip-zh="直线 · 下划线 / 分隔" data-tip-en="Line · underline / divider">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5"/></svg>
+        <kbd>L</kbd>
+      </button>
+      <button class="tool-btn" type="button" data-tool="ellipse" aria-label="圆圈" data-tip-zh="圆圈 · 圈出重点" data-tip-en="Ellipse · circle it">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="8.4" ry="6.6"/></svg>
+        <kbd>O</kbd>
+      </button>
+      <button class="tool-btn" type="button" data-tool="rect" aria-label="矩形" data-tip-zh="矩形 · 框出区域" data-tip-en="Rectangle · box it">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="2.6"/></svg>
+        <kbd>B</kbd>
+      </button>
+      <button class="tool-btn" type="button" data-tool="pen" aria-label="画笔" data-tip-zh="画笔 · 自由涂写" data-tip-en="Pen · freehand">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.4-.9L19 8.5a2.2 2.2 0 0 0-3.1-3.1L5.3 16 4 20z"/><path d="M13.9 7.4l2.7 2.7"/></svg>
+        <kbd>P</kbd>
+      </button>
+      <button class="tool-btn" type="button" data-tool="highlighter" aria-label="高亮笔" data-tip-zh="高亮 · 标出重点" data-tip-en="Highlighter · mark text">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 15.5l7.8-9.8a2.2 2.2 0 0 1 3.5 2.8l-8.1 9.2-3.6 1 .4-3.2z"/><path d="M4 21h16"/></svg>
+        <kbd>H</kbd>
+      </button>
+      <button class="tool-btn" type="button" data-tool="text" aria-label="文字" data-tip-zh="文字 · 添加标注" data-tip-en="Text · add a label">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 6h13M12 6v13M8.5 19h7"/></svg>
+        <kbd>T</kbd>
+      </button>
+      <button class="tool-btn" type="button" data-tool="mosaic" aria-label="打码" data-tip-zh="打码 · 遮挡隐私" data-tip-en="Mosaic · hide privacy">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.4" height="6.4" rx="1.2"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.2"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.2"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1.2" fill="currentColor" stroke="none"/></svg>
+        <kbd>M</kbd>
+      </button>
+      <button class="tool-btn" type="button" data-tool="eraser" aria-label="橡皮擦" data-tip-zh="橡皮擦 · 整笔擦除" data-tip-en="Eraser · remove a stroke">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 19.5H20"/><path d="M4.8 15.2l8.4-8.4a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8l-5.8 6.7H8.4l-3.6-3.6a.7.7 0 0 1 0-.7z"/><path d="M9.6 10.4l5 5"/></svg>
+        <kbd>E</kbd>
+      </button>
+      <div class="rail-sep"></div>
+      <button id="deleteBtn" class="tool-btn danger" type="button" aria-label="删除所选" data-tip-zh="删除所选 (Delete)" data-tip-en="Delete selected (Del)" disabled>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M7 7l1 12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2l1-12M10 11v6M14 11v6"/></svg>
+      </button>
+      <div class="rail-spacer"></div>
+      <div class="rail-help" data-tip-zh="V 选择 · R 区域 · A 箭头 · L 直线 · O 圆圈 · B 矩形 · P 画笔 · H 高亮 · T 文字 · M 打码 · E 橡皮擦" data-tip-en="V select · R area · A arrow · L line · O ellipse · B rect · P pen · H highlight · T text · M mosaic · E eraser">?</div>
+    </nav>
+
+    <section class="stage" id="stage" aria-label="标注画布">
+      <div class="tool-options" id="toolOptions" hidden>
+        <div class="opt-group" id="optColors" role="radiogroup" aria-label="颜色"></div>
+        <span class="opt-sep"></span>
+        <div class="opt-group opt-sizes" id="optSizes" role="radiogroup" aria-label="粗细"></div>
+        <button class="opt-fill" id="optFill" type="button" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5"/><path d="M8 16l8-8"/></svg>
+          <span id="optFillLabel">填充</span>
+        </button>
+      </div>
+      <div class="coach" id="coach">
+        <span class="coach-step"><i>1</i>框出要改的地方</span>
+        <span class="coach-arrow">→</span>
+        <span class="coach-step"><i>2</i>打字或说话怎么改</span>
+        <span class="coach-arrow">→</span>
+        <span class="coach-step"><i>3</i>右上角复制图片，粘贴给 AI</span>
+      </div>
+      <div class="stage-inner" id="stageInner">
+        <canvas id="viewCanvas" aria-label="截图与标注"></canvas>
+        <textarea id="labelEditor" class="label-editor" spellcheck="false" rows="1" hidden placeholder="输入文字…"></textarea>
+      </div>
+      <div class="stage-info" id="stageInfo"></div>
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>正在准备画布…</p>
+      </div>
+      <div class="empty-work" id="emptyWork" hidden>
+        <div class="empty-work-card">
+          <div class="empty-work-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>
+          </div>
+          <h2>新的一页准备好了</h2>
+          <p>切到要截的网页，按 <span class="shortcut-inline"><kbd>Option</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span>（Windows 用 <span class="shortcut-inline"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span>），或点工具栏的 EditForAI 图标。<br>下一张截图会自动加入这一页。</p>
+          <button id="emptyBackBtn" class="btn soft" type="button" hidden>返回上一页</button>
+        </div>
+      </div>
+      <div class="error-state" id="errorState" hidden>
+        <div class="error-card">
+          <h2 id="errorTitle">无法截图这个页面</h2>
+          <p id="errorText"></p>
+          <p class="error-tip">Chrome 内置页面（如 chrome://、扩展商店）不允许扩展截取。请切换到普通网页后，按 <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> 重试。</p>
+          <button id="errorCloseBtn" class="btn primary" type="button">关闭</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="修改清单">
+      <div class="side-head">
+        <div>
+          <h2>修改清单 <span id="regionCount" class="count">0</span></h2>
+          <p id="sideHint">新截图会自动加入本页</p>
+        </div>
+        <button id="newPageBtn" class="new-page-btn" type="button">新建页</button>
+      </div>
+      <div class="capture-strip" id="captureStrip" aria-label="本页截图"></div>
+      <div class="cards" id="cards"></div>
+      <div class="side-bottom">
+        <label class="overall-label" for="overallNote">整体补充 <span>全部截图通用</span></label>
+        <textarea id="overallNote" rows="2" placeholder="对所有截图生效，例如：保持现有风格，只改标注的地方…"></textarea>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <span class="toast-icon" id="toastIcon"></span>
+  <span id="toastText"></span>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" type="button" data-close="1" aria-label="关闭">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal-badge" id="modalBadge">PRO</div>
+    <h3 id="modalTitle">解锁 EditForAI Pro</h3>
+    <p class="modal-lead" id="modalLead">把「说一句、圈一下」的截图需求完整交给 AI。</p>
+    <ul class="modal-list" id="modalList">
+      <li><span class="tick">✓</span><b>语音批注</b>：对着某个区域直接说话，自动转成文字并保留录音</li>
+      <li><span class="tick">✓</span><b>不限区域数量</b>：一张图里想标多少处就标多少处</li>
+      <li><span class="tick">✓</span><b>元素级上下文</b>：单击页面元素截图，自动带上 CSS 选择器、原始文案与关键样式</li>
+      <li><span class="tick">✓</span><b>AI 素材包</b>：导出标注图、提示词、spec.json 与语音原声</li>
+    </ul>
+    <div class="modal-price" id="modalPrice">Pro：¥29 / 月 · ¥199 / 年 · ¥399 永久（早鸟价）</div>
+    <div class="modal-actions">
+      <button class="btn primary" type="button" id="modalPrimaryBtn">了解 Pro / 获取激活码</button>
+      <button class="btn soft" type="button" id="modalSettingsBtn">我有激活码</button>
+    </div>
+    <p class="modal-foot" id="modalFoot">截图、标注与录音只保存在本机浏览器，不会上传。</p>
+  </div>
+</div>
+
+<script type="module" src="editor.js"></script>
+</body>
+</html>

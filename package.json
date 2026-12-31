@@ -1,0 +1,55 @@
+{
+  "name": "dsh-editforai",
+  "version": "0.2.3",
+  "description": "EditForAI (SnapSpec) DSH plugin: turns exported screenshot annotation specs into implementation-ready prompts.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "lib/prompt.js",
+    "lib/constants.js",
+    "lib/spec-to-prompt.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.4.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "editforai",
+    "snapspec",
+    "screenshot",
+    "annotations"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chhaimvchh-del/EditForAI.git"
+  },
+  "homepage": "https://github.com/chhaimvchh-del/EditForAI#readme",
+  "bugs": {
+    "url": "https://github.com/chhaimvchh-del/EditForAI/issues"
+  },
+  "license": "MIT"
+}

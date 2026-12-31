@@ -1,0 +1,129 @@
+{
+  "schema": "editforai/v1",
+  "generator": "EditForAI",
+  "createdAt": "2026-12-31T07:00:00.000Z",
+  "page": {
+    "title": "Checkout",
+    "url": "https://example.test/checkout",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "dpr": 1,
+    "scroll": null
+  },
+  "image": {
+    "width": 2880,
+    "height": 1800
+  },
+  "targetElement": {
+    "tag": "button",
+    "id": "pay",
+    "classes": [
+      "primary"
+    ],
+    "text": "Pay now",
+    "selector": "button#pay",
+    "styles": {
+      "color": "#ffffff",
+      "background-color": "#4f46e5"
+    }
+  },
+  "overallNote": "Keep the existing spacing and typography.",
+  "items": [
+    {
+      "number": 1,
+      "index": 1,
+      "kind": "region",
+      "id": "region-1",
+      "intent": "change",
+      "intentLabel": "修改",
+      "bbox": {
+        "x": 520,
+        "y": 620,
+        "w": 360,
+        "h": 96
+      },
+      "bboxPct": {
+        "x": 18.06,
+        "y": 34.44,
+        "w": 12.5,
+        "h": 5.33
+      },
+      "position": "画面左侧",
+      "instruction": "Make the pay button use the brand color and show a loading state while payment is processing.",
+      "audio": []
+    },
+    {
+      "number": 2,
+      "index": 2,
+      "kind": "shape",
+      "id": "ellipse-1",
+      "shapeType": "ellipse",
+      "typeLabel": "圆圈",
+      "bbox": {
+        "x": 500,
+        "y": 600,
+        "w": 400,
+        "h": 136
+      },
+      "bboxPct": {
+        "x": 17.36,
+        "y": 33.33,
+        "w": 13.89,
+        "h": 7.56
+      },
+      "position": "画面左侧",
+      "instruction": "Highlight the payment action.",
+      "audio": [],
+      "color": "#ff3b30"
+    },
+    {
+      "number": 3,
+      "index": 3,
+      "kind": "shape",
+      "id": "label-1",
+      "shapeType": "label",
+      "typeLabel": "文字",
+      "bbox": {
+        "x": 940,
+        "y": 640,
+        "w": 178.64,
+        "h": 29.04
+      },
+      "bboxPct": {
+        "x": 32.64,
+        "y": 35.56,
+        "w": 6.2,
+        "h": 1.61
+      },
+      "position": "画面中央",
+      "instruction": "Use this callout in the review notes.",
+      "audio": [],
+      "labelText": "Primary action",
+      "color": "#4f46e5"
+    }
+  ],
+  "annotations": [
+    {
+      "type": "ellipse",
+      "x": 500,
+      "y": 600,
+      "w": 400,
+      "h": 136,
+      "filled": false,
+      "color": "#ff3b30",
+      "lineWidth": 4,
+      "note": "Highlight the payment action."
+    },
+    {
+      "type": "label",
+      "x": 940,
+      "y": 640,
+      "text": "Primary action",
+      "color": "#4f46e5",
+      "fontSize": 22,
+      "note": "Use this callout in the review notes."
+    }
+  ]
+}
